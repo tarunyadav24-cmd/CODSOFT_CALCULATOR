@@ -1,0 +1,269 @@
+/* Reset and Base Styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+  /* Radial Background Dark Theme */
+  --bg-gradient: radial-gradient(circle at center, #1b193d 0%, #080a10 100%);
+  --calc-bg: rgba(15, 23, 42, 0.65);
+  --calc-border: rgba(255, 255, 255, 0.08);
+  --calc-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  
+  /* Display Glass Look */
+  --display-bg: rgba(8, 10, 18, 0.6);
+  --display-border: rgba(255, 255, 255, 0.04);
+  
+  /* Text Theme Palette */
+  --text-main: #f8fafc;
+  --text-sub: #64748b;
+  --text-operator: #e9d5ff;
+  
+  /* Numbers Button Base Colors */
+  --btn-num-bg: rgba(255, 255, 255, 0.04);
+  --btn-num-hover: rgba(255, 255, 255, 0.12);
+  --btn-num-active: rgba(255, 255, 255, 0.08);
+  
+  /* AC/DEL Actions Colors */
+  --btn-action-bg: rgba(148, 163, 184, 0.1);
+  --btn-action-hover: rgba(148, 163, 184, 0.2);
+  --btn-action-text: #cbd5e1;
+  
+  /* Operators Gradient Theme */
+  --btn-op-bg: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  --btn-op-hover: linear-gradient(135deg, #a78bfa 0%, #818cf8 100%);
+  --btn-op-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+  
+  /* Equals Button Gradient Theme */
+  --btn-eq-bg: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+  --btn-eq-hover: linear-gradient(135deg, #f472b6 0%, #fb7185 100%);
+  --btn-eq-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+  
+  --transition-speed: 0.2s;
+  --radius-calc: 24px;
+  --radius-btn: 16px;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Calculator Container Alignment */
+.calculator-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.calculator-header {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.calculator-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #f472b6 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2px;
+}
+
+.calculator-header p {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  font-weight: 400;
+}
+
+/* Glassmorphic Calculator Card */
+.calculator {
+  width: 100%;
+  background: var(--calc-bg);
+  border: 1px solid var(--calc-border);
+  border-radius: var(--radius-calc);
+  box-shadow: var(--calc-shadow);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Inset-look Calculator Display */
+.calculator-display {
+  background: var(--display-bg);
+  border: 1px solid var(--display-border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 110px;
+  gap: 8px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.display-history {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+  font-weight: 400;
+  min-height: 1.25rem;
+  width: 100%;
+  text-align: right;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.display-history::-webkit-scrollbar {
+  display: none;
+}
+
+.display-current {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--text-main);
+  width: 100%;
+  text-align: right;
+  overflow-x: auto;
+  white-space: nowrap;
+  letter-spacing: -0.5px;
+  scrollbar-width: none;
+}
+
+.display-current::-webkit-scrollbar {
+  display: none;
+}
+
+/* Button Layout with CSS Grid */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* Interactive Calculator Button */
+.btn {
+  background: var(--btn-num-bg);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  color: var(--text-main);
+  font-size: 1.3rem;
+  font-weight: 500;
+  padding: 16px 0;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  outline: none;
+}
+
+/* Hover and Click Interactions */
+.btn:hover {
+  background: var(--btn-num-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.btn:active, .btn.keyboard-active {
+  transform: scale(0.95) translateY(0);
+  background: var(--btn-num-active);
+}
+
+/* Clear, Delete, and Percentage Action Buttons */
+.btn-action {
+  background: var(--btn-action-bg);
+  color: var(--btn-action-text);
+  font-weight: 600;
+}
+
+.btn-action:hover {
+  background: var(--btn-action-hover);
+}
+
+.btn-action svg {
+  stroke: var(--btn-action-text);
+  transition: stroke 0.2s;
+}
+
+/* Math Operators */
+.btn-operator {
+  background: var(--btn-op-bg);
+  color: var(--text-operator);
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.btn-operator:hover {
+  background: var(--btn-op-hover);
+  box-shadow: var(--btn-op-shadow);
+}
+
+/* Equals Trigger */
+.btn-equals {
+  background: var(--btn-eq-bg);
+  color: var(--text-main);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.btn-equals:hover {
+  background: var(--btn-eq-hover);
+  box-shadow: var(--btn-eq-shadow);
+}
+
+/* Span zero across 2 grid spaces */
+.btn-zero {
+  grid-column: span 2;
+}
+
+/* Keyboard Hints Footer */
+.calculator-footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+.calculator-footer p {
+  max-width: 320px;
+}
+
+.calculator-footer span {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: monospace;
+  color: #a78bfa;
+  font-size: 0.75rem;
+}
+
+/* Animations for error handling and interactions */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.shake {
+  animation: shake 0.3s ease-in-out;
+}
